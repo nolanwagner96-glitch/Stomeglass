@@ -493,9 +493,9 @@
           <li><span>Back in the Shader Packs menu, click your pack, then <b>Apply</b>. Stuck? Ask the helper.</span></li>
         </ol>
         <div class="music-steps" id="texture-steps" hidden>
-          <h3 class="mini">▦ Lightglass textures (second download, optional)</h3>
+          <h3 class="mini">▦ Lightglass textures and ♪ music (extra downloads, optional)</h3>
           <ol class="steps">
-            <li><span>Press <b>▦ Texture pack</b> above to get <b>Lightglass-Textures.zip</b>. This one is a <b>resource pack</b>, not a shader pack.</span></li>
+            <li><span>Press <b>▦ Textures</b> above to get <b>Lightglass-Textures.zip</b>, and <b>♪ Music</b> to get <b>Lightglass-Music.zip</b> (20 songs and a new title screen). Both are <b>resource packs</b>, not shader packs.</span></li>
             <li><span>In Minecraft go to <b>Options → Resource Packs</b> and click <b>Open Pack Folder</b>. Drag the zip into that <b>resourcepacks</b> folder, still zipped.</span></li>
             <li><span>Click the pack so it moves to <b>Selected</b>, then <b>Done</b>. If it says "made for a different version", choose <b>Yes</b>.</span></li>
             <li><span>With the Lightglass shader on Medium or higher, the grooves in bricks, planks and stone get real depth and small shadows.</span></li>
@@ -571,7 +571,7 @@
         <div class="body">
           <h3>Lightglass <small class="ver">V1.2</small></h3>
           <p class="tl">The most real Minecraft we've made, with its own texture pack.</p>
-          <ul><li>Ray-traced light and reflections</li><li>God rays from the sun and moon</li><li>Coloured light from torches and lamps</li><li>Seasons: autumn colours, winter frost, spring blossom</li><li>Snow on trees, and northern lights</li><li>Real-looking rain, and water running down walls</li><li>Lightning that lights up the whole world</li><li>Nolan Dev boot animation</li><li>4 presets and a Performance Mode</li><li>128x texture pack: overhanging grass, bushy leaves, real grooves</li></ul>
+          <ul><li>Ray-traced light and reflections</li><li>God rays from the sun and moon</li><li>Coloured light from torches and lamps</li><li>Seasons: autumn colours, winter frost, spring blossom</li><li>Snow on trees, and northern lights</li><li>Real-looking rain, and water running down walls</li><li>Lightning that lights up the whole world</li><li>Nolan Dev boot animation</li><li>4 presets and a Performance Mode</li><li>128x texture pack: overhanging grass, bushy leaves, real grooves</li><li>Its own soundtrack: 20 original songs and a new title screen</li></ul>
           <div class="foot"><div class="pr">$8<small>one-time</small></div><button class="btn accent buy" data-pack="lightglass" type="button">Buy</button></div>
           <div class="note" data-note="lightglass"></div>
         </div>
@@ -948,7 +948,7 @@
   // =====================================================================
 
   const PACKS = {
-    "lightglass":     { name: "Lightglass",     price: 8,  file: "Lightglass.zip",     blurb: "Ray traced + textures", extra: { file: "Lightglass-Textures.zip", label: "▦ Texture pack" } },
+    "lightglass":     { name: "Lightglass",     price: 8,  file: "Lightglass.zip",     blurb: "Ray traced + textures + music", extra: { file: "Lightglass-Textures.zip", label: "▦ Textures" }, extra2: { file: "Lightglass-Music.zip", label: "♪ Music" } },
     "stormglass":     { name: "Stormglass",     price: 2,  file: "Stormglass.zip",     blurb: "Realistic" },
     "stormglass-max": { name: "Stormglass Max", price: 4, file: "Stormglass-Max.zip", blurb: "Ultra realistic" },
     "somnia":         { name: "Somnia",         price: 3,  file: "Somnia.zip",         blurb: "Dreamcore" },
@@ -1256,6 +1256,12 @@
         const mb = document.createElement("button");
         mb.type = "button"; mb.className = "btn ghost"; mb.textContent = p.extra.label;
         mb.onclick = () => download(key, mb, "extra");
+        if (p.extra2) {
+          const m2 = document.createElement("button");
+          m2.type = "button"; m2.className = "btn ghost"; m2.textContent = p.extra2.label;
+          m2.onclick = () => download(key, m2, "extra2");
+          setTimeout(() => mb.insertAdjacentElement("afterend", m2), 0);
+        }
         wrap.append(btn, mb);
         row.appendChild(wrap);
         lib.appendChild(row);
@@ -1313,7 +1319,8 @@
   }
 
   async function download(key, btn, part) {
-    const fileName = part === "extra" ? PACKS[key].extra.file : PACKS[key].file;
+    if (part === "extra2") { part = "extra"; var extraPick = PACKS[key].extra2; }
+    const fileName = part === "extra" ? (extraPick || PACKS[key].extra).file : PACKS[key].file;
     const label = btn.textContent;
     if (DEMO) return toast("Demo mode: on your real site this downloads " + fileName + " from private storage.");
     if (LOCAL) {
