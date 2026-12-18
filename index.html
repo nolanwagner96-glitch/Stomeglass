@@ -765,7 +765,8 @@
       <details><summary>Why do I need an account?</summary><p>Your packs are saved to your account, so only you can download them, and you can download them again any time on any computer. Log in with Google, or with your email and a password.</p></details>
       <details><summary>I bought a pack. Where's my download?</summary><p>Log in with the same account you paid with. A "My downloads" button appears at the top of the page.</p></details>
       <details><summary>What's in Lightglass?</summary><p>Two downloads: the Lightglass shader pack (V1.5) and the optional Lightglass Textures resource pack, which redraws about 250 blocks at 128x with real grooves, makes grass hang over edges and leaves bushy, turns snow into rounded mounds and grass into thick tufts, and adds new ferns and flowers. The shader has seasons, snow that keeps footprints, light coloured by stained glass, frost on ice, northern lights, valley fog at sunrise, fireflies, fine faint rain and lightning that lights up the world. Put the shader in your shaderpacks folder and the textures in your resourcepacks folder. Lightglass starts on the Medium preset; turn it up to High or Max in Shader Pack Settings, or turn on Performance Mode if it runs slow. Its ray tracing is done by the shader, so it doesn't need an RTX card, but Max is very demanding.</p></details>
-      <details><summary>What's in Bubble Glass?</summary><p>Two downloads: the Frutiger Aero shader pack, plus a music resource pack with 4 original songs that replace Minecraft's background music. Install the shader in your shaderpacks folder and the music in your resourcepacks folder.</p></details>
+      <details><summary>What's in Bubble Glass?</summary><p>Three downloads: the Frutiger Aero shader pack, a music resource pack with 4 original songs that replace Minecraft's background music, and the Bubble Glass menu. Install the shader in your shaderpacks folder, and the music and menu in your resourcepacks folder.</p></details>
+      <details><summary>What's the Menu download?</summary><p>Every pack comes with its own Nolan Dev menu: a resource pack that changes Minecraft's startup loading screen to the Nolan Dev logo and your shader's name, and the title screen to a clean dark design with the shader's name in place of the Minecraft logo. Put it in your resourcepacks folder, turn it on, then close and reopen Minecraft. The dark loading background needs OptiFine. For Lightglass, the menu is part of the Music download.</p></details>
       <details><summary>I got a creator key. How do I use it?</summary><p>Open the link you were sent, or click <b>Redeem a creator key</b> at the bottom of this page. Log in, enter the key, and pick one pack. It's added to your account like a purchase.</p></details>
       <details><summary>Do they change the shape of blocks or mobs?</summary><p>No. Shaders change how the world is lit and drawn, not the shape of blocks or mobs.</p></details>
     </div>
@@ -1080,11 +1081,11 @@
   // =====================================================================
 
   const PACKS = {
-    "lightglass":     { name: "Lightglass",     price: 8,  file: "Lightglass.zip",     blurb: "Ray traced + textures + music", extra: { file: "Lightglass-Textures.zip", label: "▦ Textures" }, extra2: { file: "Lightglass-Music.zip", label: "♪ Music" } },
-    "stormglass":     { name: "Stormglass",     price: 2,  file: "Stormglass.zip",     blurb: "Realistic" },
-    "stormglass-max": { name: "Stormglass Max", price: 4, file: "Stormglass-Max.zip", blurb: "Ultra realistic" },
-    "somnia":         { name: "Somnia",         price: 3,  file: "Somnia.zip",         blurb: "Dreamcore" },
-    "bubble-glass":   { name: "Bubble Glass",   price: 3,  file: "Bubble-Glass.zip",   blurb: "Frutiger Aero + music", extra: { file: "Bubble-Glass-Music.zip", label: "♪ Music pack" } },
+    "lightglass":     { name: "Lightglass",     price: 8,  file: "Lightglass.zip",     blurb: "Ray traced + textures + music", extra: { file: "Lightglass-Textures.zip", label: "▦ Textures" }, extra2: { file: "Lightglass-Music.zip", label: "♪ Music + menu" } },
+    "stormglass":     { name: "Stormglass",     price: 2,  file: "Stormglass.zip",     blurb: "Realistic", extra: { file: "Stormglass-Menu.zip", label: "▣ Menu" } },
+    "stormglass-max": { name: "Stormglass Max", price: 4, file: "Stormglass-Max.zip", blurb: "Ultra realistic", extra: { file: "Stormglass-Max-Menu.zip", label: "▣ Menu" } },
+    "somnia":         { name: "Somnia",         price: 3,  file: "Somnia.zip",         blurb: "Dreamcore", extra: { file: "Somnia-Menu.zip", label: "▣ Menu" } },
+    "bubble-glass":   { name: "Bubble Glass",   price: 3,  file: "Bubble-Glass.zip",   blurb: "Frutiger Aero + music", extra: { file: "Bubble-Glass-Music.zip", label: "♪ Music pack" }, extra2: { file: "Bubble-Glass-Menu.zip", label: "▣ Menu" } },
   };
   const KEYS = Object.keys(PACKS);
   const soon = key => CONFIG.COMING_SOON.includes(key);
@@ -1379,7 +1380,7 @@
       btn.type = "button";
       btn.dataset.pack = key;
       if (owned && p.extra) {
-        // two downloads: the shader pack and its music or texture pack
+        // the shader pack, plus its menu, music or texture packs
         const wrap = document.createElement("div");
         wrap.className = "dl2";
         btn.className = "btn accent";
